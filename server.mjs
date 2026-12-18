@@ -16,7 +16,7 @@ const server = http.createServer(async (req,res)=>{
     const info=await stat(target);if(!info.isFile())return send(404,{'Content-Type':'text/plain'},'Not found');
     const data=await readFile(target);
     const jsonFile=['updates.js','tax-dates.js'].includes(path.basename(target));
-    send(200,{'Content-Type':jsonFile?'application/json; charset=utf-8':types[path.extname(target)],'Content-Length':data.length,'Cache-Control':jsonFile?'no-store':'public, max-age=300'},data);
+    send(200,{'Content-Type':jsonFile?'application/json; charset=utf-8':types[path.extname(target)],'Content-Length':data.length,'Cache-Control':jsonFile?'no-store':(path.extname(target)==='.html'||['rg-logo.png','ca-india-logo.png'].includes(path.basename(target)))?'no-cache, must-revalidate':'public, max-age=300'},data);
   } catch {send(404,{'Content-Type':'text/plain'},'Not found');}
 });
 server.listen(Number(process.env.PORT||3000),'0.0.0.0',()=>console.log('Rajesh Garg website running.'));
