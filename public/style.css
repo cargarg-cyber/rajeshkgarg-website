@@ -205,3 +205,7 @@ summary{cursor:pointer;font-weight:600}
   .hero .opening .slide-bg{aspect-ratio:16/9;object-fit:contain}
   .hero .slides,.hero .slide{min-height:max(415px,calc(56.25vw + 202px))}
 }
+
+/* Homepage professional profile: show only the original photograph. */
+.portrait.profile-photo{display:block;width:min(100%,280px);max-width:280px;margin-inline:auto;background:transparent;border:0}
+.portrait.profile-photo img{display:block;width:100%;height:auto;mix-blend-mode:normal}
