@@ -7,7 +7,7 @@ if(lang)lang.selectedIndex=i;
 if(lang)lang.onchange=()=>{try{localStorage.setItem('rg-language',lang.selectedIndex)}catch{} i=lang.selectedIndex;translate();render()};
 const punjab=x=>'ਜਨਵਰੀ ਫ਼ਰਵਰੀ ਮਾਰਚ ਅਪ੍ਰੈਲ ਮਈ ਜੂਨ ਜੁਲਾਈ ਅਗਸਤ ਸਤੰਬਰ ਅਕਤੂਬਰ ਨਵੰਬਰ ਦਸੰਬਰ'.split(' ')[x.getUTCMonth()]+' '+x.getUTCFullYear();
 const tr=s=>s.split('|')[i]||s.split('|')[0];
-const labels=['GST, TDS, income tax and company law filing dates.|जीएसटी, टीडीएस, आयकर और कंपनी कानून की फाइलिंग तारीखें।|ਜੀਐਸਟੀ, ਟੀਡੀਐਸ, ਆਮਦਨ ਕਰ ਅਤੇ ਕੰਪਨੀ ਕਾਨੂੰਨ ਦੀਆਂ ਮਿਤੀਆਂ।','Tax & Company Law Updates|कर और कंपनी कानून समाचार|ਟੈਕਸ ਅਤੇ ਕੰਪਨੀ ਕਾਨੂੰਨ ਖ਼ਬਰਾਂ','Company Law|कंपनी कानून|ਕੰਪਨੀ ਕਾਨੂੰਨ','EMI Schedule|ईएमआई का विवरण|ਕਿਸ਼ਤਾਂ ਦਾ ਵੇਰਵਾ','EMI No.|किस्त संख्या|ਕਿਸ਼ਤ ਨੰਬਰ','Interest|ब्याज|ਵਿਆਜ','Principal|मूलधन|ਮੂਲਧਨ','Opening balance|शुरुआती बकाया|ਸ਼ੁਰੂਆਤੀ ਬਕਾਇਆ','Closing balance|शेष बकाया|ਬਾਕੀ ਰਕਮ','Income Tax & TDS|आयकर और टीडीएस|ਆਮਦਨ ਕਰ ਅਤੇ ਟੀਡੀਐਸ','Acts, Notifications & Appeals|अधिनियम, अधिसूचनाएँ और अपील|ਕਾਨੂੰਨ, ਨੋਟੀਫਿਕੇਸ਼ਨ ਅਤੇ ਅਪੀਲਾਂ','No matching resources found.|कोई परिणाम नहीं मिला।|ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ ਮਿਲਿਆ।','Tax Calendar|टैक्स कैलेंडर|ਟੈਕਸ ਕੈਲੰਡਰ','GST, TDS and income tax filing dates.|जीएसटी, टीडीएस और आयकर की तारीखें।|ਜੀਐਸਟੀ, ਟੀਡੀਐਸ ਅਤੇ ਆਮਦਨ ਕਰ ਦੀਆਂ ਮਿਤੀਆਂ।',
+const labels=['GST, income tax, TDS, TCS, ESI, EPF and company law due dates.|जीएसटी, आयकर, टीडीएस, टीसीएस, ईएसआई, ईपीएफ और कंपनी कानून की तारीखें।|ਜੀਐਸਟੀ, ਆਮਦਨ ਕਰ, ਟੀਡੀਐਸ, ਟੀਸੀਐਸ, ਈਐਸਆਈ, ਈਪੀਐਫ ਅਤੇ ਕੰਪਨੀ ਕਾਨੂੰਨ ਦੀਆਂ ਮਿਤੀਆਂ।','GST, TDS, income tax and company law filing dates.|जीएसटी, टीडीएस, आयकर और कंपनी कानून की फाइलिंग तारीखें।|ਜੀਐਸਟੀ, ਟੀਡੀਐਸ, ਆਮਦਨ ਕਰ ਅਤੇ ਕੰਪਨੀ ਕਾਨੂੰਨ ਦੀਆਂ ਮਿਤੀਆਂ।','Tax & Company Law Updates|कर और कंपनी कानून समाचार|ਟੈਕਸ ਅਤੇ ਕੰਪਨੀ ਕਾਨੂੰਨ ਖ਼ਬਰਾਂ','Company Law|कंपनी कानून|ਕੰਪਨੀ ਕਾਨੂੰਨ','EMI Schedule|ईएमआई का विवरण|ਕਿਸ਼ਤਾਂ ਦਾ ਵੇਰਵਾ','EMI No.|किस्त संख्या|ਕਿਸ਼ਤ ਨੰਬਰ','Interest|ब्याज|ਵਿਆਜ','Principal|मूलधन|ਮੂਲਧਨ','Opening balance|शुरुआती बकाया|ਸ਼ੁਰੂਆਤੀ ਬਕਾਇਆ','Closing balance|शेष बकाया|ਬਾਕੀ ਰਕਮ','Income Tax & TDS|आयकर और टीडीएस|ਆਮਦਨ ਕਰ ਅਤੇ ਟੀਡੀਐਸ','Acts, Notifications & Appeals|अधिनियम, अधिसूचनाएँ और अपील|ਕਾਨੂੰਨ, ਨੋਟੀਫਿਕੇਸ਼ਨ ਅਤੇ ਅਪੀਲਾਂ','No matching resources found.|कोई परिणाम नहीं मिला।|ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ ਮਿਲਿਆ।','Tax Calendar|टैक्स कैलेंडर|ਟੈਕਸ ਕੈਲੰਡਰ','GST, TDS and income tax filing dates.|जीएसटी, टीडीएस और आयकर की तारीखें।|ਜੀਐਸਟੀ, ਟੀਡੀਐਸ ਅਤੇ ਆਮਦਨ ਕਰ ਦੀਆਂ ਮਿਤੀਆਂ।',
 'From date|शुरू की तारीख|ਸ਼ੁਰੂ ਦੀ ਮਿਤੀ','To date|अंतिम तारीख|ਅੰਤਿਮ ਮਿਤੀ','Clear filters|फ़िल्टर हटाएँ|ਫਿਲਟਰ ਹਟਾਓ','Interest Calculator|ब्याज कैलकुलेटर|ਵਿਆਜ ਕੈਲਕੁਲੇਟਰ','Principal (₹)|मूलधन (₹)|ਮੂਲਧਨ (₹)','Simple interest|साधारण ब्याज|ਸਧਾਰਨ ਵਿਆਜ','Total amount|कुल राशि|ਕੁੱਲ ਰਕਮ','Judgments & Circulars|निर्णय और परिपत्र|ਫ਼ੈਸਲੇ ਅਤੇ ਸਰਕੂਲਰ','Monthly and quarterly schedules are indicative. Check the scope of any extension before filing.|ये सामान्य मासिक और तिमाही तारीखें हैं। फाइल करने से पहले जाँचें कि बढ़ी तारीख आप पर लागू है या नहीं।|ਇਹ ਆਮ ਮਹੀਨਾਵਾਰ ਅਤੇ ਤਿਮਾਹੀ ਮਿਤੀਆਂ ਹਨ। ਫਾਈਲ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਮਿਆਦ ਵਧਾਉਣ ਦੀਆਂ ਸ਼ਰਤਾਂ ਵੇਖੋ।',
 'GST Refunds|जीएसटी रिफंड|ਜੀਐਸਟੀ ਰਿਫੰਡ','GST Notices|जीएसटी नोटिस|ਜੀਐਸਟੀ ਨੋਟਿਸ','Income Tax Returns|आयकर रिटर्न|ਆਮਦਨ ਕਰ ਰਿਟਰਨ','Income Tax Assessments|आयकर निर्धारण|ਆਮਦਨ ਕਰ ਮੁਲਾਂਕਣ','Qualification|योग्यता|ਯੋਗਤਾ','Professional Philosophy|कार्य सिद्धांत|ਕੰਮ ਦੇ ਅਸੂਲ','Call office|कार्यालय फ़ोन|ਦਫ਼ਤਰ ਫ਼ੋਨ','Get directions ↗|रास्ता देखें ↗|ਰਸਤਾ ਵੇਖੋ ↗','Income Tax Calculator|आयकर कैलकुलेटर|ਆਮਦਨ ਕਰ ਕੈਲਕੁਲੇਟਰ','Rajesh Garg is a Chartered Accountant based in Ludhiana, Punjab. He advises individuals and businesses on GST and income tax matters.|राजेश गर्ग लुधियाना, पंजाब में चार्टर्ड अकाउंटेंट हैं। वे व्यक्तियों और व्यवसायों को जीएसटी और आयकर मामलों में सलाह देते हैं।|ਰਾਜੇਸ਼ ਗਰਗ ਲੁਧਿਆਣਾ, ਪੰਜਾਬ ਵਿੱਚ ਚਾਰਟਰਡ ਅਕਾਊਂਟੈਂਟ ਹਨ। ਉਹ ਵਿਅਕਤੀਆਂ ਅਤੇ ਕਾਰੋਬਾਰਾਂ ਨੂੰ ਜੀਐਸਟੀ ਅਤੇ ਆਮਦਨ ਕਰ ਬਾਰੇ ਸਲਾਹ ਦਿੰਦੇ ਹਨ।',
 
@@ -129,24 +129,50 @@ function render(){
  if(!$('#dates'))return;
  const now=new Date(Date.now()+19800000),d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+offset,1));
  const fmt=x=>i===2?punjab(x):x.toLocaleDateString(['en-IN','hi-IN','pa-IN'][i],{month:'long',year:'numeric',timeZone:'UTC'});
- $('#month').textContent=fmt(d);
- const key=d.toISOString().slice(0,7),dates=$('#dates'),days=data.days;
+ const year=d.getUTCFullYear(),month=d.getUTCMonth()+1,key=d.toISOString().slice(0,7),today=now.toISOString().slice(0,10),dates=$('#dates'),days=data.days;
+ const dateAt=n=>new Date(Date.UTC(year,month-1,n)),monthAt=n=>new Date(Date.UTC(year,month-1+n,1));
+ const maxDay=new Date(Date.UTC(year,month,0)).getUTCDate();
+ const fy=y=>'FY '+(y-1)+'–'+String(y).slice(-2);
+ const periodFor=p=>p==='quarter'?fmt(monthAt(-3))+' – '+fmt(monthAt(-1)):p==='tdsQuarter'?(month===5?fmt(monthAt(-4))+' – '+fmt(monthAt(-2)):fmt(monthAt(-3))+' – '+fmt(monthAt(-1))):p==='half'?fmt(monthAt(-6))+' – '+fmt(monthAt(-1)):p==='fyEnd'?fy(year):fmt(monthAt(-1));
+ const formatFull=date=>date.getUTCDate()+' '+fmt(date);
+ const validSource=s=>typeof s==='string'&&/^https:\/\/([a-z0-9-]+\.)*(incometaxindia|incometax|egazette|mca|gst|gstcouncil|cbic|cbic-gst|indiacode|epfindia|esic)\.(gov\.in|nic\.in)\//i.test(s);
+ $('#month').textContent=fmt(d);if($('#current'))$('#current').hidden=offset===0;
  dates.replaceChildren();
- const prev=new Date(d);prev.setUTCMonth(d.getUTCMonth()-1);
- const items=[[days['GSTR-1'],'GSTR-1'],[days['GSTR-3B'],'GSTR-3B'],[d.getUTCMonth()===3?days.MarchTDS:days.TDS,tr('TDS deposit · regular non-government deductors|टीडीएस जमा · सामान्य गैर-सरकारी कटौतीकर्ता|ਟੀਡੀਐਸ ਜਮ੍ਹਾਂ · ਆਮ ਗੈਰ-ਸਰਕਾਰੀ ਕਟੌਤੀਕਾਰ')]];
- const month=d.getUTCMonth()+1;
-if([1,5,7,10].includes(month))items.push([31,tr('Quarterly TDS statement|तिमाही टीडीएस रिटर्न|ਤਿਮਾਹੀ ਟੀਡੀਐਸ ਰਿਟਰਨ'),fmt(new Date(Date.UTC(d.getUTCFullYear(),month===5?2:month-2,1)))]);
-if(month%3===0)items.push([15,tr('Advance tax · regular instalment|अग्रिम कर · सामान्य किस्त|ਅਗਾਊਂ ਕਰ · ਆਮ ਕਿਸ਼ਤ'),fmt(d)]);
-for(const x of data.annual||[]){if(x.month===month&&(!x.fromYear||d.getUTCFullYear()>=x.fromYear))items.push([x.day,x.form,x.scope,x.source]);}
-for(const [day,name,period,source] of items.sort((a,b)=>a[0]-b[0])){
- const row=document.createElement(source?'a':'p');if(source){row.href=source;row.target='_blank';row.rel='noopener noreferrer'}const gap=day-now.getUTCDate();row.textContent=day+' '+fmt(d)+'  ·  '+name+'  ('+(period||fmt(prev))+')'+(offset===0&&gap>=0?'  ·  '+(gap?gap+tr(' days left| दिन शेष| ਦਿਨ ਬਾਕੀ'):tr('Today|आज|ਅੱਜ')):'');dates.append(row)}
+ const items=[];
+ const add=(day,name,scope,source,status='')=>{if(Number.isInteger(day)&&day>=1&&day<=maxDay)items.push({day,name,scope,source:validSource(source)?source:null,status})};
+ const it='https://www.incometaxindia.gov.in/tax-calendar',gst='https://www.gst.gov.in/';
+ add(days['GSTR-1'],'GSTR-1 · Monthly',periodFor(),gst);
+ add(days['GSTR-3B'],'GSTR-3B · Monthly',periodFor(),gst);
+ add(month===4?days.MarchTDS:days.TDS,tr('TDS · Payment|टीडीएस जमा|ਟੀਡੀਐਸ ਜਮ੍ਹਾਂ'),periodFor()+' · Regular non-government deductors',it);
+ if([1,5,7,10].includes(month))add(31,tr('TDS · Quarterly statement|तिमाही टीडीएस रिटर्न|ਤਿਮਾਹੀ ਟੀਡੀਐਸ ਰਿਟਰਨ'),periodFor('tdsQuarter'),key>='2026-07'?'https://www.incometaxindia.gov.in/documents/d/guest/fn-140':it);
+ if(month%3===0)add(15,tr('Advance tax · Regular instalment|अग्रिम कर · सामान्य किस्त|ਅਗਾਊਂ ਕਰ · ਆਮ ਕਿਸ਼ਤ'),fy(month<=3?year:year+1),it);
+ for(const x of data.recurring||[]){if((!x.months||x.months.includes(month))&&(!x.from||key>=x.from)&&(!x.until||key<=x.until))add(x.day,x.form,periodFor(x.period)+' · '+x.scope,x.source)}
+ for(const x of data.annual||[]){if(x.month===month&&(!x.fromYear||year>=x.fromYear))add(x.day,x.form,(x.period?periodFor(x.period)+' · ':'')+x.scope,x.source)}
  for(const x of [...data.extensions,...(data.events||[])]){
- if(x.date&&x.date.slice(0,7)===key&&x.scope&&x.form&&/^https:\/\/([a-z0-9-]+\.)*(incometaxindia|incometax|egazette|mca|gst|cbic|cbic-gst|indiacode)\.gov\.in\//i.test(x.source)){const a=document.createElement('a');a.href=x.source;a.target='_blank';a.rel='noopener noreferrer';a.textContent=x.date+' · '+x.form+' · '+x.scope+' ↗';dates.append(a);continue}
- if(![x.original?.slice(0,7),x.extended?.slice(0,7)].includes(key)||!x.scope||!x.form||!/^https:\/\/([a-z0-9-]+\.)*(gst|cbic|incometax|incometaxindia|egazette|cbic-gst|mca)\.gov\.in\//i.test(x.source))continue;
- const a=document.createElement('a');a.href=x.source;a.target='_blank';a.rel='noopener noreferrer';a.textContent=tr('Extended|बढ़ी तारीख|ਵਧੀ ਤਾਰੀਖ')+' · '+x.form+' · '+x.scope+' · '+x.original+' → '+x.extended+' ↗';dates.append(a)}
+  if(!x.scope||!x.form||!validSource(x.source))continue;
+  if(x.date?.slice(0,7)===key)add(Number(x.date.slice(8)),x.form,x.scope,x.source,/fee relief/i.test(x.form)?tr('Fee relief|शुल्क राहत|ਫੀਸ ਰਾਹਤ'):'');
+  if(x.original?.slice(0,7)===key&&x.extended&&x.original!==x.extended)add(Number(x.original.slice(8)),x.form,x.scope+' · '+tr('Extended to|बढ़ी हुई तारीख|ਵਧੀ ਮਿਤੀ')+' '+formatFull(new Date(x.extended+'T00:00:00Z')),x.source,tr('Original date|मूल तारीख|ਅਸਲ ਮਿਤੀ'));
+  if(x.extended?.slice(0,7)===key)add(Number(x.extended.slice(8)),x.form,x.scope+' · '+tr('Originally due|मूल तारीख|ਅਸਲ ਮਿਤੀ')+' '+formatFull(new Date(x.original+'T00:00:00Z')),x.source,tr('Extended deadline|विस्तारित तारीख|ਵਧੀ ਮਿਤੀ'));
+ }
+ items.sort((a,b)=>a.day-b.day||a.name.localeCompare(b.name));
+ let lastDay=0,list;
+ for(const x of items){
+  if(x.day!==lastDay){
+   lastDay=x.day;const group=document.createElement('section');group.className='date-group';
+   const header=document.createElement('div');header.className='date-heading';
+   const h=document.createElement('h3');h.textContent=formatFull(dateAt(x.day));header.append(h);
+   const info=document.createElement('span'),iso=dateAt(x.day).toISOString().slice(0,10),gap=Math.round((dateAt(x.day)-new Date(today+'T00:00:00Z'))/86400000);
+   info.className='date-status';info.textContent=dateAt(x.day).toLocaleDateString(['en-IN','hi-IN','pa-IN'][i],{weekday:'short',timeZone:'UTC'})+' · '+(iso<today?tr('Date passed|तारीख बीत गई|ਮਿਤੀ ਲੰਘ ਗਈ'):iso===today?tr('Today|आज|ਅੱਜ'):gap+tr(' days left| दिन शेष| ਦਿਨ ਬਾਕੀ'));header.append(info);
+   list=document.createElement('ul');group.append(header,list);dates.append(group);
+  }
+  const li=document.createElement('li'),title=document.createElement(x.source?'a':'strong');title.textContent=x.name+(x.source?' ↗':'');if(x.source){title.href=x.source;title.target='_blank';title.rel='noopener noreferrer'}li.append(title);
+  if(x.status){const badge=document.createElement('span');badge.className='deadline-badge';badge.textContent=x.status;li.append(badge)}
+  const detail=document.createElement('p');detail.textContent=x.scope;li.append(detail);list.append(li);
+ }
+
 }
 if($('#dates')){
- $('#prev').onclick=()=>{offset--;render()};$('#next').onclick=()=>{offset++;render()};$('#month').onclick=()=>{offset=0;render()};
+ $('#prev').onclick=()=>{offset--;render()};$('#next').onclick=()=>{offset++;render()};$('#month').onclick=()=>{offset=0;render()};if($('#current'))$('#current').onclick=()=>{offset=0;render()};
  async function refresh(){render();try{const r=await fetch('tax-dates.js',{cache:'no-store'});if(r.ok){const o=await r.json();if(o.days&&Array.isArray(o.extensions)){data=o;render()}}}catch{}}
  refresh();setInterval(refresh,900000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
 }
