@@ -209,3 +209,6 @@ summary{cursor:pointer;font-weight:600}
 /* Homepage professional profile: show only the original photograph. */
 .portrait.profile-photo{display:block;width:min(100%,280px);max-width:280px;margin-inline:auto;background:transparent;border:0}
 .portrait.profile-photo img{display:block;width:100%;height:auto;mix-blend-mode:normal}
+
+/* Five expertise areas, with balanced cards and responsive wrapping. */
+@media(min-width:1001px){.four.expertise-five{grid-template-columns:repeat(5,minmax(0,1fr))}.four.expertise-five article{padding-inline:16px}.four.expertise-five h3{font-size:22px}}

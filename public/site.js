@@ -56,10 +56,9 @@ if(grid){
  function render(){
   let shown=list.filter(x=>topic==='All'||x.topic===topic);
   if(home&&topic==='All'){
-   const top=shown.slice(0,3);
-   const other=shown.find(x=>!top.some(t=>t.topic===x.topic));
-   if(other)top[2]=other;
-   shown=top;
+   const top=[];for(const kind of ['GST','Income Tax','Company Law']){const row=shown.find(x=>x.topic===kind);if(row)top.push(row)}
+   for(const row of shown){if(top.length>=3)break;if(!top.includes(row))top.push(row)}
+   shown=top.sort((a,b)=>b.date-a.date);
   }
   grid.replaceChildren(...shown.slice(0,home?3:shown.length).map(x=>{if(Number.isFinite(x.date))x.node.dataset.day=new Date(x.date+19800000).toISOString().slice(0,10);return x.node}));
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===topic)));

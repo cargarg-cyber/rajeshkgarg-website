@@ -136,6 +136,20 @@
     "checked": 1797514612564
   },
   {
+    "date": 1793059200000,
+    "topic": "Company Law",
+    "source": "MCA · General Circular 06/2026",
+    "title": "CRA-4: additional-fee relief for FY 2025–26 through 31 December 2026",
+    "url": "https://www.mca.gov.in/bin/dms/getdocument?mds=jIKLHq5o1mUBbRzCAs2R2g%253D%253D&type=open"
+  },
+  {
+    "date": 1792800000000,
+    "topic": "Company Law",
+    "source": "MCA · General Circular 05/2026",
+    "title": "FY 2025–26 annual filing relief: AOC-4 by 31 December 2026, MGT-7/MGT-7A by 31 January 2027 without additional fees",
+    "url": "https://www.mca.gov.in/bin/dms/getdocument?mds=41zm4eswO3dQoa4liLFfOw%3D%3D&type=open"
+  },
+  {
     "source": "pib.gov.in",
     "title": "Recommendations of the 57th Meeting of the GST Council",
     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQTVlLQTVMSDV5Qk1DbGVOZVg5d0NYMWNzZzltQmwwaDJwb0FQV29XdWltcHozM0NCZVpxaHVzT0F1N1FZbEhTQ2hZamtwaTQ4R0JmbE9heEdDejNRZDZqWG8zYk02ZU1pTm1aaUd3RmNyVnlZZmlmYkEyclE1RmdSZGlUVWQ?oc=5",
@@ -158,5 +172,12 @@
     "date": 1782802800000,
     "topic": "GST",
     "checked": 1797573609308
+  },
+  {
+    "date": 1774915200000,
+    "topic": "Company Law",
+    "source": "Ministry of Corporate Affairs",
+    "title": "DIR-3 KYC Web: new three-financial-year cycle and 30 June deadline, effective 31 March 2026",
+    "url": "https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/company-services/din-related/dir-3-kyc-web.html"
   }
 ]
