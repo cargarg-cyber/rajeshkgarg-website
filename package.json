@@ -1,0 +1,8 @@
+{
+  "name": "rajeshkgarg-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {"start": "node server.mjs", "update-news": "node update-news.mjs"}
+}
